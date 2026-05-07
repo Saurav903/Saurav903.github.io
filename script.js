@@ -2,6 +2,22 @@ const sections = [...document.querySelectorAll("main section[id]")];
 const navLinks = [...document.querySelectorAll(".side-nav nav a")];
 const filterButtons = [...document.querySelectorAll(".filter")];
 const projectCards = [...document.querySelectorAll(".project-card")];
+const revealTargets = [
+  ".hero-content > *",
+  ".hero-panel > *",
+  ".section-heading",
+  ".section-intro",
+  ".expertise-grid article",
+  ".quote-band blockquote",
+  ".work-stage figure",
+  ".featured-project",
+  ".project-card",
+  ".timeline article",
+  ".testimonial > div",
+  ".contact > *",
+]
+  .flatMap((selector) => [...document.querySelectorAll(selector)])
+  .filter((element, index, elements) => elements.indexOf(element) === index);
 
 const setActiveNav = () => {
   const current = sections
@@ -27,6 +43,38 @@ filterButtons.forEach((button) => {
     });
   });
 });
+
+revealTargets.forEach((element, index) => {
+  element.classList.add("reveal");
+  element.style.setProperty("--delay", `${Math.min(index % 5, 4) * 70}ms`);
+
+  if (element.closest(".hero")) {
+    element.classList.add("is-visible");
+  }
+});
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      });
+    },
+    {
+      rootMargin: "0px 0px -10% 0px",
+      threshold: 0.12,
+    },
+  );
+
+  revealTargets
+    .filter((element) => !element.classList.contains("is-visible"))
+    .forEach((element) => revealObserver.observe(element));
+} else {
+  revealTargets.forEach((element) => element.classList.add("is-visible"));
+}
 
 setActiveNav();
 window.addEventListener("scroll", setActiveNav, { passive: true });

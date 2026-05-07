@@ -20,6 +20,7 @@
   </head>
   <body>
     <div class="noise" aria-hidden="true"></div>
+    <div class="ambient-grid" aria-hidden="true"></div>
     <a class="scroll-top" href="#home" aria-label="Scroll to top">↑</a>
     <aside class="side-nav" aria-label="Primary navigation">
       <a class="mark" href="#home" aria-label="Saurav Kumar home">SK</a>
@@ -70,6 +71,10 @@
           </div>
         </div>
         <div class="hero-panel" aria-label="Profile highlights">
+          <div class="availability-card">
+            <span class="status-dot" aria-hidden="true"></span>
+            <p>Open to frontend engineer roles and product-focused UI builds</p>
+          </div>
           <div class="metric">
             <span>2+</span>
             <p>years building production frontend apps</p>
@@ -143,16 +148,14 @@
         </p>
 
         <div class="work-stage" aria-label="Project previews">
-          <img
-            src="https://image.thum.io/get/width/900/crop/680/noanimate/https://www.heliyatra.irctc.co.in/"
-            alt="Heliyatra website preview"
-            loading="lazy"
-          />
-          <img
-            src="https://image.thum.io/get/width/900/crop/680/noanimate/https://karnatakatourism.org/en/"
-            alt="Karnataka Tourism website preview"
-            loading="lazy"
-          />
+          <figure>
+            <img src="assets/heliyatra.jpg" alt="Heliyatra website preview" loading="lazy" />
+            <span class="live-badge"><span aria-hidden="true"></span>Live</span>
+          </figure>
+          <figure>
+            <img src="assets/karnataka-tourism.jpg" alt="Karnataka Tourism website preview" loading="lazy" />
+            <span class="live-badge"><span aria-hidden="true"></span>Live</span>
+          </figure>
         </div>
 
         <div class="featured-project">
@@ -168,20 +171,18 @@
               View Project
             </a>
           </div>
-          <img
-            src="https://image.thum.io/get/width/1200/crop/760/noanimate/https://www.ecatering.irctc.co.in/"
-            alt="IRCTC eCatering website preview"
-            loading="lazy"
-          />
+          <div class="featured-media">
+            <img src="assets/ecatering.jpg" alt="IRCTC eCatering website preview" loading="lazy" />
+            <span class="live-badge"><span aria-hidden="true"></span>Live</span>
+          </div>
         </div>
 
         <div class="project-grid">
           <article class="project-card" data-category="public travel">
-            <img
-              src="https://image.thum.io/get/width/900/crop/620/noanimate/https://www.ecatering.irctc.co.in/"
-              alt="IRCTC eCatering"
-              loading="lazy"
-            />
+            <div class="project-media">
+              <img src="assets/ecatering.jpg" alt="IRCTC eCatering" loading="lazy" />
+              <span class="live-badge"><span aria-hidden="true"></span>Live</span>
+            </div>
             <div>
               <p>Next.js / Tailwind CSS / TanStack Query</p>
               <h3>IRCTC eCatering</h3>
@@ -189,11 +190,10 @@
             </div>
           </article>
           <article class="project-card" data-category="public travel">
-            <img
-              src="https://image.thum.io/get/width/900/crop/620/noanimate/https://www.heliyatra.irctc.co.in/"
-              alt="Heliyatra website"
-              loading="lazy"
-            />
+            <div class="project-media">
+              <img src="assets/heliyatra.jpg" alt="Heliyatra website" loading="lazy" />
+              <span class="live-badge"><span aria-hidden="true"></span>Live</span>
+            </div>
             <div>
               <p>Travel UI / Booking Flow / Responsive Web</p>
               <h3>Heliyatra</h3>
@@ -201,11 +201,10 @@
             </div>
           </article>
           <article class="project-card" data-category="public">
-            <img
-              src="https://image.thum.io/get/width/900/crop/620/noanimate/https://karnatakatourism.org/en/"
-              alt="Karnataka Tourism website"
-              loading="lazy"
-            />
+            <div class="project-media">
+              <img src="assets/karnataka-tourism.jpg" alt="Karnataka Tourism website" loading="lazy" />
+              <span class="live-badge"><span aria-hidden="true"></span>Live</span>
+            </div>
             <div>
               <p>React / TypeScript / REST APIs</p>
               <h3>Karnataka Tourism</h3>
@@ -213,11 +212,10 @@
             </div>
           </article>
           <article class="project-card" data-category="analytics">
-            <img
-              src="https://image.thum.io/get/width/900/crop/620/noanimate/https://eyeagle.ai/"
-              alt="Eyeagle website"
-              loading="lazy"
-            />
+            <div class="project-media">
+              <img src="assets/eyeagle.jpg" alt="Eyeagle website" loading="lazy" />
+              <span class="live-badge"><span aria-hidden="true"></span>Live</span>
+            </div>
             <div>
               <p>React / CSS3 / API Integration</p>
               <h3>Eyeagle.ai</h3>

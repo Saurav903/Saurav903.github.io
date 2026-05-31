@@ -303,6 +303,10 @@ h3 {
   margin-top: 2rem;
 }
 
+.heading-name{
+  font-size: 80px;
+}
+
 .button {
   display: inline-flex;
   min-height: 3rem;

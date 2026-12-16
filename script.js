@@ -44,6 +44,18 @@ filterButtons.forEach((button) => {
   });
 });
 
+document.querySelectorAll('.js-download-cv').forEach((link) => {
+  link.addEventListener('click', () => {
+    const tempLink = document.createElement('a');
+    tempLink.href = link.href;
+    tempLink.download = 'Saurav_Kumar_CV.pdf';
+    document.body.appendChild(tempLink);
+    tempLink.click();
+    document.body.removeChild(tempLink);
+  });
+});
+
+
 revealTargets.forEach((element, index) => {
   element.classList.add("reveal");
   element.style.setProperty("--delay", `${Math.min(index % 5, 4) * 70}ms`);
